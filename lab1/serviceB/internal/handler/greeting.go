@@ -27,7 +27,7 @@ func Greeting(upstream *client.Client) http.HandlerFunc {
 			log.Printf("[service-b] upstream failure dur=%s request_id=%s err=%v", time.Since(start), rid, err)
 
 			writeJSON(w, http.StatusServiceUnavailable, dto.ErrorResponse{
-				Error:     "upstream service unavailable",
+				Error:     "upstream service A unavailable",
 				Reason:    classifyNetworkError(err),
 				RequestID: rid,
 			})
